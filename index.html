@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>เลขเด็ดนำโชค</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">福</span> เลขเด็ดนำโชค</div>
+    <a href="#history" class="link">ประวัติการสุ่ม</a>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <p class="step">1. เลือกจำนวนหลัก</p>
+      <div class="pills" id="digitPills">
+        <button class="pill" data-digits="2">2 ตัว</button>
+        <button class="pill active" data-digits="3">3 ตัว</button>
+        <button class="pill" data-digits="6">6 ตัว</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="step">2. เลือกเกม</p>
+      <div class="games" id="gameList"></div>
+    </section>
+
+    <section class="card stage">
+      <h2 id="stageTitle"></h2>
+      <p class="muted" id="stageHint"></p>
+      <div id="stage"></div>
+    </section>
+
+    <section class="card result" id="resultCard" hidden>
+      <p class="step">ผลลัพธ์ <span id="resultFrom" class="muted"></span></p>
+      <div class="balls" id="resultBalls"></div>
+      <div class="row center">
+        <button class="btn ghost" id="copyBtn">คัดลอกเลข</button>
+      </div>
+      <p class="muted center small" id="copyMsg"></p>
+    </section>
+
+    <section class="card" id="history">
+      <div class="row between">
+        <p class="step">ประวัติการสุ่ม</p>
+        <button class="btn ghost small" id="clearHistory">ล้างประวัติ</button>
+      </div>
+      <ul class="history" id="historyList"></ul>
+    </section>
+
+    <p class="muted center small footer">เว็บนี้ทำไว้เพื่อความบันเทิงเท่านั้น โปรดใช้วิจารณญาณ</p>
+  </main>
+
+  <script src="fortunes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

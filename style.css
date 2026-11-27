@@ -1,0 +1,193 @@
+:root {
+  --red: #b3261e;
+  --red-dark: #7a1a14;
+  --red-soft: #fcebeb;
+  --gold: #e9a23b;
+  --gold-soft: #faeeda;
+  --gold-dark: #6b3f06;
+  --bg: #fbf6ef;
+  --card: #ffffff;
+  --text: #2c2420;
+  --muted: #7a6f66;
+  --border: #eadfd2;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Kanit", "Sarabun", system-ui, sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button { font: inherit; cursor: pointer; }
+h2 { margin: 0; font-weight: 500; font-size: 22px; }
+[hidden] { display: none !important; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px; background: var(--red); color: #fff;
+}
+.brand { font-size: 20px; font-weight: 500; display: flex; gap: 10px; align-items: center; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--red-dark);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.link { color: #fff; font-size: 14px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+.step { margin: 0 0 10px; font-weight: 500; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.center { text-align: center; justify-content: center; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.footer { margin: 4px 0 20px; }
+
+.pills { display: flex; gap: 8px; }
+.pill {
+  padding: 8px 20px; border-radius: 999px; border: 1px solid var(--border);
+  background: #fff; color: var(--text); font-size: 16px;
+}
+.pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-dark); font-weight: 500; }
+
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.game {
+  display: flex; gap: 10px; align-items: center; padding: 10px 12px; text-align: left;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font-size: 15px;
+}
+.game .ico { font-size: 22px; width: 28px; text-align: center; }
+.game.active { background: var(--red-soft); border-color: var(--red); color: var(--red-dark); font-weight: 500; }
+
+.stage { text-align: center; min-height: 360px; }
+.stage .muted { margin: 4px 0 16px; }
+
+.btn {
+  padding: 10px 24px; border-radius: 999px; border: none; background: var(--red); color: #fff;
+  font-size: 17px; font-weight: 500;
+}
+.btn:hover { background: var(--red-dark); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn.ghost { background: #fff; color: var(--red); border: 1px solid var(--red); }
+.btn.ghost:hover { background: var(--red-soft); }
+.btn.small { padding: 4px 14px; font-size: 14px; }
+
+/* result balls */
+.balls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 14px; }
+.ball {
+  width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 500; color: #fff; background: var(--red);
+  border: 3px solid var(--gold); animation: pop .35s ease both;
+}
+.balls.six .ball { width: 50px; height: 50px; font-size: 26px; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* siamsi */
+.cup-area { position: relative; height: 240px; display: flex; justify-content: center; align-items: flex-end; }
+.cup { width: 170px; transform-origin: 50% 90%; }
+.cup.shaking { animation: shake .18s ease-in-out infinite alternate; }
+@keyframes shake { from { transform: rotate(-14deg) translateY(-4px); } to { transform: rotate(14deg) translateY(4px); } }
+.fallen {
+  position: absolute; left: 50%; bottom: 10px; width: 14px; height: 120px; margin-left: 70px;
+  background: var(--gold); border: 1px solid var(--gold-dark); border-radius: 3px;
+  color: var(--red-dark); font-size: 11px; font-weight: 500; writing-mode: vertical-rl;
+  display: flex; align-items: center; justify-content: center;
+  animation: fall .7s cubic-bezier(.3,1.4,.6,1) both;
+}
+@keyframes fall { from { transform: translate(-60px, -130px) rotate(-10deg); opacity: 0; } to { transform: rotate(80deg); opacity: 1; } }
+.fortune {
+  margin: 16px auto 0; max-width: 460px; text-align: left; padding: 14px 18px;
+  background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 10px; color: var(--gold-dark);
+  animation: pop .4s ease both;
+}
+.fortune .no { font-size: 20px; font-weight: 500; }
+.fortune .lvl { display: inline-block; font-size: 13px; padding: 0 10px; border-radius: 999px; background: var(--red); color: #fff; margin-left: 6px; }
+
+/* rolling balls */
+.roll-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+.rball {
+  width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: 500; background: #fff; color: var(--red-dark); border: 4px solid var(--red);
+}
+.rball.rolling { animation: spin .4s linear infinite; background: var(--red-soft); }
+.rball.done { background: var(--red); color: #fff; border-color: var(--gold); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* wheel */
+.wheel-box { position: relative; width: 300px; height: 300px; margin: 10px auto 16px; max-width: 100%; }
+.wheel-box canvas { width: 100%; height: 100%; transition: transform 2s cubic-bezier(.15,.8,.2,1); }
+.pointer {
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0;
+  border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--red-dark); z-index: 2;
+}
+.picked { display: flex; gap: 6px; justify-content: center; min-height: 44px; margin-bottom: 12px; }
+.picked span {
+  width: 40px; height: 40px; border-radius: 8px; border: 2px dashed var(--border);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500;
+}
+.picked span.filled { border: 2px solid var(--gold); background: var(--gold-soft); color: var(--gold-dark); }
+
+/* slot */
+.slot { display: inline-flex; gap: 8px; padding: 14px; background: var(--red); border-radius: 14px; border: 4px solid var(--gold); margin: 10px 0 18px; }
+.reel { width: 60px; height: 80px; overflow: hidden; background: #fff; border-radius: 8px; }
+.reel .strip { will-change: transform; }
+.reel .strip div { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 500; color: var(--red-dark); }
+
+/* cards */
+.cards { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0; perspective: 800px; }
+.fcard { width: 70px; height: 100px; position: relative; transform-style: preserve-3d; transition: transform .6s; cursor: pointer; border: none; padding: 0; background: none; }
+.fcard.flipped { transform: rotateY(180deg); cursor: default; }
+.fcard .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.fcard .back { background: repeating-linear-gradient(45deg, var(--red), var(--red) 6px, var(--red-dark) 6px, var(--red-dark) 12px); border: 3px solid var(--gold); color: var(--gold); font-size: 26px; }
+.fcard .front { background: #fff; border: 2px solid var(--red); transform: rotateY(180deg); font-size: 40px; font-weight: 500; color: var(--red-dark); }
+
+/* dice */
+.dice { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
+.die {
+  width: 70px; height: 70px; border-radius: 14px; background: #fff; border: 3px solid var(--text);
+  display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 500; color: var(--red);
+}
+.die.rolling { animation: tumble .5s linear infinite; }
+.die.done { border-color: var(--red); background: var(--red-soft); }
+@keyframes tumble {
+  0% { transform: rotate(0) translateY(0); } 25% { transform: rotate(90deg) translateY(-14px); }
+  50% { transform: rotate(180deg) translateY(0); } 75% { transform: rotate(270deg) translateY(-8px); } 100% { transform: rotate(360deg); }
+}
+
+/* scratch */
+.ticket { display: inline-block; padding: 16px; background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: 14px; margin: 10px 0 16px; }
+.ticket-title { font-weight: 500; color: var(--gold-dark); margin-bottom: 10px; }
+.scratch-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.scell { position: relative; width: 64px; height: 76px; border-radius: 8px; background: #fff; border: 1px solid var(--gold); overflow: hidden; }
+.scell .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 500; color: var(--red); }
+.scell canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+/* birthday */
+.form { display: grid; gap: 12px; max-width: 340px; margin: 10px auto 16px; text-align: left; }
+.form label { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.form input { font: inherit; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.err { color: var(--red); font-size: 13px; min-height: 18px; margin: 0; }
+
+/* history */
+.history { list-style: none; margin: 0; padding: 0; }
+.history li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.history li:first-child { border-top: none; }
+.history .nums { font-weight: 500; font-size: 18px; letter-spacing: 3px; color: var(--red-dark); }
+.history .empty { color: var(--muted); justify-content: center; }
+
+@media (max-width: 520px) {
+  .ball { width: 54px; height: 54px; font-size: 28px; }
+  .balls.six .ball { width: 42px; height: 42px; font-size: 22px; }
+  .rball, .die { width: 52px; height: 52px; font-size: 26px; }
+  .reel { width: 44px; }
+  .fcard { width: 50px; height: 74px; }
+  .fcard .front { font-size: 30px; }
+  .scell { width: 46px; height: 60px; }
+  .scell .num { font-size: 30px; }
+}
